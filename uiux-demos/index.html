@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UI/UX Exploration Demos — LIFO-Backpressure Proof Atlas</title>
+<style>
+:root {
+  --bg: #f7f7f5; --surface: #ffffff; --ink: #18181b; --muted: #52525b; --rule: #e4e4e7;
+  --accent: #1d4ed8; --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, system-ui, sans-serif;
+  --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.6 var(--sans); }
+main { max-width: 68rem; margin: auto; padding: 2.5rem 1.5rem 4rem; }
+h1 { margin: 0 0 .4rem; font-size: clamp(1.7rem, 3.2vw, 2.3rem); letter-spacing: -.03em; }
+p.lead { margin: 0 0 2rem; color: var(--muted); max-width: 68ch; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.1rem; }
+.card {
+  background: var(--surface); border: 1px solid var(--rule); border-radius: 12px;
+  padding: 1.35rem 1.4rem; display: flex; flex-direction: column; justify-content: space-between;
+  transition: border-color .15s, box-shadow .15s;
+}
+.card:hover { border-color: var(--ink); box-shadow: 0 8px 24px rgba(0,0,0,.06); }
+.tag { font: 700 .72rem/1 var(--mono); text-transform: uppercase; letter-spacing: .07em; color: var(--accent); }
+.card h2 { margin: .4rem 0 .45rem; font-size: 1.18rem; line-height: 1.25; }
+.card p { margin: 0 0 .75rem; font-size: .88rem; color: var(--muted); }
+.card ul { margin: 0 0 1.2rem; padding-left: 1.1rem; font-size: .83rem; color: var(--ink); }
+.card li { margin: .25rem 0; }
+.open-btn {
+  display: inline-flex; justify-content: center; align-items: center; gap: .4rem;
+  background: var(--ink); color: #fff; text-decoration: none; font-weight: 600; font-size: .86rem;
+  padding: .58rem 1rem; border-radius: 8px;
+}
+.open-btn:hover { background: var(--accent); }
+footer { margin-top: 2.2rem; padding-top: 1.1rem; border-top: 1px solid var(--rule); font-size: .82rem; color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <span class="tag">Branch: uiux-improvements · Single-Page Exploration Prototypes</span>
+  <h1>LIFO-Backpressure Proof Atlas — Three UI/UX Revisions</h1>
+  <p class="lead">
+    All three standalone HTML prototypes embed the real repository data (all 4 theorems, 37 semantic obligations, 4 proposed LaTeX edits, structured KaTeX Lamport proofs, 13-node layered DAG, base64 Fig. 1, and the live Five-Gate quality audit citing <code>survey-lean-proofs-eng-arxiv</code>). Every prototype includes a <strong>3-role perspective switcher</strong> (<em>Networking/Systems</em>, <em>Journal Referee/Author</em>, <em>Formal-Methods Auditor</em>) and a <strong>Live vs. Full Tier 3 Gold</strong> preview toggle, while exploring three substantially different interaction architectures:
+  </p>
+
+  <div class="grid">
+    <article class="card">
+      <div>
+        <span class="tag">Revision A · Progressive Disclosure</span>
+        <h2>Calm Editorial Folio</h2>
+        <p>Warm scholarly monograph aesthetic (ivory paper, serif display, hairline rules). Minimizes incidental complexity upfront while letting readers unfold depth on demand.</p>
+        <ul>
+          <li>Quiet top segmented <strong>Reading as</strong> bar that subtly adapts landing callouts, default tabs, and graph layers.</li>
+          <li>Compact expandable <strong>Quality Trust Bar</strong> (8.5–9.0/10 Static Gold) + modal Badge &amp; Rubric key (zero wall-of-text).</li>
+          <li>Clean single-column reading flow with collapsible <code>⟨1⟩1.⟨2⟩1</code> Lamport trees &amp; interactive clause-highlighted Review tab.</li>
+        </ul>
+      </div>
+      <a class="open-btn" href="v1-editorial-folio.html">Open Revision A (Editorial Folio) →</a>
+    </article>
+
+    <article class="card">
+      <div>
+        <span class="tag">Revision B · TINA-Inspired Ledger</span>
+        <h2>Proof-Ledger &amp; Five-Gate Workbench</h2>
+        <p>High-scannability engineering instrument modeled on TINA's progress ledger and the <code>lifo-quality.pdf</code> empirical audit report.</p>
+        <ul>
+          <li>Explicit 3-card <strong>Choose your role</strong> selector that lands each audience on its primary workspace (Overview / Semantic Diff / Results Ledger).</li>
+          <li>TINA-style <strong>stacked 12-mode quality bar</strong>, Five-Gate + Census tables, and full Headline Results audit ledger.</li>
+          <li>Dedicated <strong>37-Obligation Semantic Diff Workbench</strong> with polarity filter chips &amp; red/green LaTeX patch cards.</li>
+        </ul>
+      </div>
+      <a class="open-btn" href="v2-audit-workbench.html">Open Revision B (Audit Workbench) →</a>
+    </article>
+
+    <article class="card">
+      <div>
+        <span class="tag">Revision C · Zero Context-Switching</span>
+        <h2>Synchronized Split-Pane Reader</h2>
+        <p>Studio dual-pane research environment with dark navigation rail and independently scrollable Left/Right lenses that sync live across panes.</p>
+        <ul>
+          <li><strong>Networking:</strong> Plain English &amp; Sketch (Left) ↔ Collapsible KaTeX Lamport Proof (Right).</li>
+          <li><strong>Referee:</strong> Paper Reading (Left) ↔ Lean Reading (Right) with <strong>live hover/click synchronized semantic spans</strong> &amp; pinned Clause Analysis Bar.</li>
+          <li><strong>Auditor:</strong> 13-Node Layered DAG &amp; Five-Gate Audit (Left) ↔ Live Lean 4 source, SHA locks &amp; 25/25 defaults (Right).</li>
+        </ul>
+      </div>
+      <a class="open-btn" href="v3-split-reader.html">Open Revision C (Split-Pane Reader) →</a>
+    </article>
+  </div>
+
+  <footer>
+    Self-contained exploration demos in <code>uiux-demos/</code> (no build step required — open any HTML file directly in a browser). Uses CDN KaTeX with clean Unicode fallback if offline.
+  </footer>
+</main>
+</body>
+</html>

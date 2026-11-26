@@ -77,3 +77,37 @@ Running log of issues, edge cases, and improvement opportunities encountered whi
 * **Where:** `build-proof-atlas/scripts/atlas.py` (`review-work` summary classification).
 * **Symptom:** When a theorem is unconditionally proved, witnessed, and distilled in Lean (`status: "closed"`, `unconditional: true`, `distilled: true`), but intentionally formalizes a mathematically repaired statement (e.g., Theorem 4 `thm:qlalifo_delay`, where the printed manuscript has a missing `λ̃_j > 0` guard, reversed interval endpoints, and an off-by-`δ_max + 1` constant error under Eq. (3)) so `comparisons.json` records `"result": "difference"` for author review, `review-work` reports `unconditionally_closed: 3, open: 1` (lumping it into `"open"` alongside unproved theorems).
 * **Suggested fix:** Add a distinct summary counter such as `closed_with_difference` (or `proved_pending_statement_review`) so dashboards and `review-work` distinguish unconditionally proved repaired statements from genuinely unproved claims.
+
+---
+
+## 2026-11-26 — UI/UX & Published Site Audit (`uiux-improvements`)
+
+### 14. `explorer.js` Lamport renderer dumps standard Markdown as raw unformatted text
+* **Where:** `build-proof-atlas/assets/explorer.js` L215–223 (`c.steps.split(/\n\s*\n/)` + `^\*\*(.*?)\*\*` + `rich()`).
+* **Symptom:** `lamport/*.md` files written in standard Markdown (`#` headings, `*Provenance:...*`, indented `- 1.1.` nested bullet steps, inline backticked math) are dumped verbatim with literal `#`, `*`, `- 1.1.`, and backticks inside flat `<p>` tags, making the Lamport Proof tab hard to scan and visually broken compared to TINA's hierarchical `⟨1⟩1.⟨2⟩1` collapsible proof trees (`lamport.js`).
+* **Suggested fix:** Either parse structured Lamport JSON/Markdown trees (`⟨1⟩i` collapsible `<details>` groups with `⟨1⟩i.⟨2⟩j` substeps, `Uses` links, Lean lemma refs, and KaTeX `$$...$$`/`$...$` rendering) or ship a lightweight Markdown+KaTeX renderer in `explorer.js` and enforce KaTeX `$...$` formatting in `lamport/*.md`.
+
+### 15. `reader.json` silently omits `"sketch"` and renders raw ASCII math in `"summary"`
+* **Where:** `build-proof-atlas/assets/explorer.js` L150–152 and `build-proof-atlas/scripts/atlas.py` (`build` / `review-work`).
+* **Symptom:** When `reader.json` defines `"summary"` without `"sketch"` (as occurred on all 4 claims in `lifo-backpressure-lean`), the Plain English view renders `"A proof sketch has yet to be recorded."` on every claim. Furthermore, `"summary"` strings written with raw ASCII math (`gamma_V^*`, `delta_max`, `V^{log V}`) without `$...$` delimiters bypass KaTeX completely and read like dense raw code rather than Plain English.
+* **Suggested fix:** Require (or warn in `atlas.py build` and `review-work`) that every headline claim in `reader.json` has both a genuinely accessible `summary` (Plain English with KaTeX `$...$` math) and a non-empty `sketch` (3–5 sentence high-level proof roadmap).
+
+### 16. `explorer.html` embeds a 230-word `What the badges mean` prose wall on the home page
+* **Where:** `build-proof-atlas/assets/explorer.html` L8–10 (`<aside class="badge-note">`).
+* **Symptom:** Every generated Proof Atlas landing page injects two dense paragraphs explaining 10 badge types—including 6+ badges that do not even appear in the repository (e.g., `Proof supplied outside manuscript`, `Step-verified`, `Conditional`, `Subproofs checked`, `Multi-kernel / Comparator`)—directly above the Contents list, adding severe incidental complexity for first-time readers.
+* **Suggested fix:** Remove the inline prose wall. Attach concise hover/focus tooltips (`data-tip` / accessible popover) directly to each rendered badge pill, and tuck the full glossary (filtered to badges actually relevant to the repo, or grouped clearly) into a compact collapsible drawer or `ⓘ Rubric & Badges` modal.
+
+### 17. Dependency graph omits model assumptions, `Routine/` theory, witnesses, and status tokens
+* **Where:** `build-proof-atlas/assets/graph.js` L119–131 and `build-proof-atlas/scripts/atlas.py` (`inventory()` / `dependencies`).
+* **Symptom:** Because `atlas.py` only inventories `\begin{thm}` (and theorem-like) environments, `lifo-backpressure-lean`'s dependency graph renders just 4 theorem boxes and 3 arrows—omitting frozen model definitions/assumptions (`NetworkModel`, `η`-slackness, Eq. (3) queue dynamics, polyhedral growth, `LifoQueueRealization`), shared `Routine/` foundations (`MarkovMixing`, `BackpressureDrift`), and non-vacuity witnesses (`Examples/`). Moreover, `graph.js` only draws a plain relation dot (`selected`/`ancestor`/`descendant`) on each node rather than showing verification status, Gate-1 SHA freeze locks, author-review status, proof basis (`aligned` vs. `lean`-only route), or semantic-difference counts (as TINA's `app.js` does).
+* **Suggested fix:** Support optional layered node kinds (`setup` / `routine` / `theorem` / `witness`) and typed edge filters (`uses`, `setup`, `routine`, `witness`) with sensible clean defaults (e.g., Theorems + key Assumptions on by default, `Routine/` & Witnesses toggleable), and render compact TINA-style status tokens (`✓`, `🔒`, `⑂`, `👁`, `nΔ`) directly on graph nodes.
+
+### 18. `review_web.py` lacks semantic diff highlighting between Paper and Lean readings
+* **Where:** `build-proof-atlas/scripts/review_web.py` L59–79 & L151–155 (`analysis_panel` and `columns`).
+* **Symptom:** `comparisons.json` already records rich obligation-level semantic classifications (`agrees`, `stronger`, `other form`, `chosen reading`, `restriction`, `added hypothesis`, `weaker conclusion`) and `manuscript-edits.json` records exact TeX patches, yet `review_web.py` renders the comparison as a monochrome text table separated from two unannotated prose blocks (`Paper theorem` vs. `What Lean proved`). Referees and authors must scan walls of plain text to spot where the formalization strengthens, normalizes, or repairs the manuscript.
+* **Suggested fix:** Color-code semantic polarities (`green` agrees, `teal` Lean proves more, `amber` minor normalization/chosen reading, `coral/red` added hypothesis/restriction/weaker conclusion/repair), support optional synchronized span annotations linking clauses across Paper and Lean readings with click/hover cross-highlighting, and display linked `manuscript-edits.json` entries inline as red/green TeX patch blocks.
+
+### 19. Missing at-a-glance Proof Quality Scorecard and Role-Adaptive reading lenses
+* **Where:** `build-proof-atlas/assets/explorer.html` & `explorer.js` (landing & navigation IA).
+* **Symptom:** Readers arrive with three very different jobs—(1) *Networking/Systems readers* wanting plain-English intuition and high-level sketches without Lean plumbing, (2) *Journal Referees / Co-authors* wanting semantic diffs and proposed manuscript edits, and (3) *Formal-Methods Auditors* wanting Five-Gate compliance, axioms, SHA-256 locks, and full DAG provenance—yet everyone is shown the same undifferentiated view, and there is no upfront, research-grounded quality summary (citing `survey-lean-proofs-eng-arxiv` Five-Gate / 12-Mode rubric and honestly reporting live status + remaining gaps).
+* **Suggested fix:** Add a lightweight top-level **Reader Role** switcher (`Networking/Systems` · `Referee/Author` · `Lean Auditor`) that tunes progressive disclosure without hiding any view, paired with a compact expandable **Proof Quality Trust Bar** grounded in and linking to `electronjoe/survey-lean-proofs-eng-arxiv` (`docs/proof-methods.md` Five-Gate & 12-Mode taxonomy).
