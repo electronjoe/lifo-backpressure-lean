@@ -1,8 +1,13 @@
 # lifo-backpressure-lean
 
+[![Live Proof Atlas](https://img.shields.io/badge/Proof_Atlas-Live_Site-2ea44f?logo=githubpages&logoColor=white)](https://electronjoe.github.io/lifo-backpressure-lean/)
 [![Verify Lean claims](https://github.com/electronjoe/lifo-backpressure-lean/actions/workflows/verify-lean.yml/badge.svg)](https://github.com/electronjoe/lifo-backpressure-lean/actions/workflows/verify-lean.yml)
 [![Publish Proof Atlas](https://github.com/electronjoe/lifo-backpressure-lean/actions/workflows/pages.yml/badge.svg)](https://github.com/electronjoe/lifo-backpressure-lean/actions/workflows/pages.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
+> [!TIP]
+> **Browse the Interactive Proof Atlas (4-View Reader, Dependency Graph & Verification Dashboard):**
+> **<https://electronjoe.github.io/lifo-backpressure-lean/>**
 
 Complete, axiom-clean **Lean 4** formalization and interactive **[Proof Atlas](https://electronjoe.github.io/lifo-backpressure-lean/)** of:
 
