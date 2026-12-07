@@ -90,7 +90,7 @@
       "name": "Publication & Archival Hygiene",
       "status_pending": "pass",
       "status_signed": "pass",
-      "good": "Public GitHub Pages Proof Atlas + live CI receipts + VERIFICATION.md + upgraded README.md (CI badges, repro steps, AI-use disclosure) + MIT LICENSE + CITATION.cff + immutable v1.0.0 tag.",
+      "good": "Public GitHub Pages Proof Rosetta + live CI receipts + VERIFICATION.md + upgraded README.md (CI badges, repro steps, AI-use disclosure) + MIT LICENSE + CITATION.cff + immutable v1.0.0 tag.",
       "improve_pending": "Complete — all front-door & archival release artifacts landed in commit a142b35 (v1.0.0).",
       "improve_signed": "Complete — all front-door & archival release artifacts landed in commit a142b35 (v1.0.0)."
     }
@@ -275,7 +275,7 @@
       "status_signed": "Exemplary",
       "tone_pending": "great",
       "tone_signed": "great",
-      "evidence": "Root README.md (CI badges, Verification Manifest, repro commands, Theorem 4 findings, AI-use disclosure), MIT LICENSE, CITATION.cff, immutable v1.0.0 tag, VERIFICATION.md, and Proof Atlas (landed in a142b35).",
+      "evidence": "Root README.md (CI badges, Verification Manifest, repro commands, Theorem 4 findings, AI-use disclosure), MIT LICENSE, CITATION.cff, immutable v1.0.0 tag, VERIFICATION.md, and Proof Rosetta (landed in a142b35).",
       "gap_pending": "None — complete.",
       "gap_signed": "None — complete."
     }

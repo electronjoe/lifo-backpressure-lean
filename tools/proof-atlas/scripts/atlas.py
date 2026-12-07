@@ -117,7 +117,7 @@ def claim_url(label):
 def masthead(project, first):
     claim = claim_url(first)
     graph = "proofs/index.html#/graph/" + quote(first, safe="")
-    return (f'<header class="mast"><a class="wordmark" href="index.html">Proof Atlas<span>.</span></a>'
+    return (f'<header class="mast"><a class="wordmark" href="index.html">Proof Rosetta<span>.</span></a>'
             f'<nav aria-label="Project"><a data-nav="home" href="index.html">Overview</a>'
             f'<a data-nav="reader" href="{claim}">Claim reader</a><a data-nav="graph" id="graph-nav" href="{graph}">Dependency graph</a>'
             '<a data-nav="progress" href="progress.html">Dashboard</a> <a href="review.html">Author review</a> <a href="edits.html">Manuscript edits</a></nav>'
@@ -160,7 +160,7 @@ def featured_result(root, output, folio, entries):
 
 def page(title, mast, body, watch=""):
     return (f'<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" '
-            f'content="width=device-width,initial-scale=1"><title>{esc(title)} | Proof Atlas</title>'
+            f'content="width=device-width,initial-scale=1"><title>{esc(title)} | Proof Rosetta</title>'
             '<link rel="stylesheet" href="style.css"><body class="dashboard">'
             + mast + '<main>' + body + '</main>' + watch + '</body></html>').encode()
 
@@ -1744,7 +1744,7 @@ def _render_manifest_latex(project, summary, caveats, backlog, pinned):
     if not tier_clauses:
         tier_clauses.append("no stated results inventoried yet")
     coverage = (
-        f"We formalized results from this manuscript in Lean~4 using Proof Atlas"
+        f"We formalized results from this manuscript in Lean~4 using Proof Rosetta"
         f"{' (currently in \\texttt{quick} triage profile)' if profile == 'quick' else ''}: "
         + "; and ".join(tier_clauses)
     )
@@ -1868,9 +1868,9 @@ def _render_manifest_latex(project, summary, caveats, backlog, pinned):
         env_bits.append(f"statement digest \\texttt{{{_latex_escape(pinned['aggregate_statement_digest'][:12])}}}")
     provenance = "Pinned verification artifacts: " + "; ".join(env_bits) + "."
     if pinned["atlas_url"]:
-        provenance += f" The interactive Proof Atlas and full audit logs are available at \\url{{{pinned['atlas_url']}}}."
+        provenance += f" The interactive Proof Rosetta and full audit logs are available at \\url{{{pinned['atlas_url']}}}."
     else:
-        provenance += " The Proof Atlas is currently maintained locally."
+        provenance += " The Proof Rosetta is currently maintained locally."
     sentences.append(provenance)
     sentences.append("Plain-English and structured explanations, as well as any external numerical scripts, are outside Lean's kernel check.")
     return "\\paragraph{Formal Verification and Scope.}\n" + " ".join(sentences) + "\n"
@@ -1889,9 +1889,9 @@ def _render_manifest_markdown(project, records, summary, caveats, backlog, pinne
         lines.append(f"- **Authors:** {', '.join(project['authors'])}")
     lines.append(f"- **Resolution profile:** `{profile}`")
     if pinned["atlas_url"]:
-        lines.append(f"- **Proof Atlas URL:** {pinned['atlas_url']}")
+        lines.append(f"- **Proof Rosetta URL:** {pinned['atlas_url']}")
     else:
-        lines.append("- **Proof Atlas URL:** Local-only (not publicly hosted)")
+        lines.append("- **Proof Rosetta URL:** Local-only (not publicly hosted)")
     if pinned["repository_url"] and pinned["repository_url"] != pinned["atlas_url"]:
         lines.append(f"- **Repository:** {pinned['repository_url']}")
     if pinned["ci_run_url"]:
@@ -2198,7 +2198,7 @@ def manifest(root, *, ci_receipt=None, commit=None, write=True, propose_edit=Fal
     edit_result = None
     if propose_edit:
         reason = edit_reason or (
-            "Synchronize manuscript verification statement with Proof Atlas scope caveats, "
+            "Synchronize manuscript verification statement with Proof Rosetta scope caveats, "
             "headline/supporting counts, deferred checks, and pinned Lean digests."
         )
         key, entry, changed = manuscript_edits.propose(
@@ -3503,4 +3503,4 @@ if __name__ == "__main__":
         else:
             build(args.project.resolve(), ci_receipt=args.ci_receipt, commit=args.commit, artifact_id=args.artifact_id)
     except (ValueError, KeyError, OSError) as exc:
-        sys.exit(f"Proof Atlas: {exc}")
+        sys.exit(f"Proof Rosetta: {exc}")

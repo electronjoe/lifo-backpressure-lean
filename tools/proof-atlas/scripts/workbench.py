@@ -1,4 +1,4 @@
-"""Paper-agnostic v2 Audit Workbench generator for Proof Atlas.
+"""Paper-agnostic v2 Audit Workbench generator for Proof Rosetta.
 
 Synthesizes `dist/index.html`, `dist/workbench.css`, and `dist/workbench.js`
 directly from live repository records (`project.json`, `reader.json`,
@@ -753,7 +753,7 @@ def build_workbench(
     packed = json.dumps(payload, ensure_ascii=False).replace("<", r"\u003c")
     html = (
         template
-        .replace("__PAGE_TITLE__", escape(f"{short_title} — Proof Atlas Audit Workbench"))
+        .replace("__PAGE_TITLE__", escape(f"{short_title} — Proof Rosetta Audit Workbench"))
         .replace("__SHORT_TITLE__", escape(short_title))
         .replace("__BYLINE_HTML__", byline_html)
         .replace("__DATA__", packed)

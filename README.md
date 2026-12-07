@@ -1,19 +1,19 @@
 # lifo-backpressure-lean
 
-[![Live Proof Atlas](https://img.shields.io/badge/Proof_Atlas-Live_Site-2ea44f?logo=githubpages&logoColor=white)](https://electronjoe.github.io/lifo-backpressure-lean/)
+[![Live Proof Rosetta](https://img.shields.io/badge/Proof_Rosetta-Live_Site-2ea44f?logo=githubpages&logoColor=white)](https://electronjoe.github.io/lifo-backpressure-lean/)
 [![Verify Lean claims](https://github.com/electronjoe/lifo-backpressure-lean/actions/workflows/verify-lean.yml/badge.svg)](https://github.com/electronjoe/lifo-backpressure-lean/actions/workflows/verify-lean.yml)
-[![Publish Proof Atlas](https://github.com/electronjoe/lifo-backpressure-lean/actions/workflows/pages.yml/badge.svg)](https://github.com/electronjoe/lifo-backpressure-lean/actions/workflows/pages.yml)
+[![Publish Proof Rosetta](https://github.com/electronjoe/lifo-backpressure-lean/actions/workflows/pages.yml/badge.svg)](https://github.com/electronjoe/lifo-backpressure-lean/actions/workflows/pages.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 > [!TIP]
-> **Browse the Interactive Proof Atlas (4-View Reader, Dependency Graph & Verification Dashboard):**
+> **Browse the Interactive Proof Rosetta (4-View Reader, Dependency Graph & Verification Dashboard):**
 > **<https://electronjoe.github.io/lifo-backpressure-lean/>**
 
-Complete, axiom-clean **Lean 4** formalization and interactive **[Proof Atlas](https://electronjoe.github.io/lifo-backpressure-lean/)** of:
+Complete, axiom-clean **Lean 4** formalization and interactive **[Proof Rosetta](https://electronjoe.github.io/lifo-backpressure-lean/)** of:
 
 > Longbo Huang, Scott Moeller, Michael J. Neely, and Bhaskar Krishnamachari, *"LIFO-Backpressure Achieves Near-Optimal Utility-Delay Tradeoff,"* IEEE/ACM Transactions on Networking 21(3): 831–844 (2012); arXiv preprint [`arXiv:1008.4895v2`](https://arxiv.org/abs/1008.4895v2).
 
-* **Interactive Proof Atlas (4-View Reader, Dependency Graph & Dashboard):** <https://electronjoe.github.io/lifo-backpressure-lean/>
+* **Interactive Proof Rosetta (4-View Reader, Dependency Graph & Dashboard):** <https://electronjoe.github.io/lifo-backpressure-lean/>
 * **Full Machine-Generated Verification Manifest:** [`dist/VERIFICATION.md`](dist/VERIFICATION.md)
 * **Blind Statement Comparisons & Manuscript Revision Suggestions:** [`comparisons.json`](comparisons.json) · [`manuscript-edits.json`](manuscript-edits.json)
 
@@ -29,7 +29,7 @@ Complete, axiom-clean **Lean 4** formalization and interactive **[Proof Atlas](h
 | **Non-Vacuity Witnesses** | **4 / 4 compilable witnesses** (`lean/Examples/`), including the guarded `0 < λ̃_j` clause of Theorem 4 |
 | **Owned Lean 4 Scale** | **4,754 non-empty LoC** (5,043 raw lines across 24 `.lean` files; 3,905 checked LoC in Theorem 4 closure) |
 | **CI Verification Tier** | **Paranoid (`lean_ci_level: "paranoid"`)** — offline `unshare -rn`, hash-locked `Challenge.lean`/`Solution.lean` kernel comparison, and fresh-environment `leanchecker --fresh` replay |
-| **Human Author Sign-Off** | Pending co-author review (`0 / 4` signed off in Proof Atlas; Theorem 4 edits queued in `manuscript-edits.json`) |
+| **Human Author Sign-Off** | Pending co-author review (`0 / 4` signed off in Proof Rosetta; Theorem 4 edits queued in `manuscript-edits.json`) |
 
 ### Theorem-by-Theorem Status
 
@@ -67,7 +67,7 @@ cd ..
 python3 tools/proof-atlas/scripts/atlas.py challenge . --check
 (cd lean && lake --no-cache build Challenge Solution && lake env leanchecker --fresh Solution)
 
-# 3. Rebuild the Proof Atlas explorer, dashboard, and verification manifest
+# 3. Rebuild the Proof Rosetta explorer, dashboard, and verification manifest
 python3 tools/proof-atlas/scripts/atlas.py build .
 python3 tools/proof-atlas/scripts/atlas.py manifest .
 python3 tools/proof-atlas/scripts/atlas.py review-work . --check
@@ -101,23 +101,23 @@ lifo-backpressure-lean/
   lamport/                          # Distilled human-readable Lamport structured proofs
   evidence/                         # Machine-checked SHA-256 & #print axioms audit receipts
   project.json / reader.json / comparisons.json / manuscript-edits.json
-  dist/                             # Built Proof Atlas static site & VERIFICATION.md
+  dist/                             # Built Proof Rosetta static site & VERIFICATION.md
   .github/workflows/                # Paranoid Lean CI (verify-lean.yml) & GitHub Pages (pages.yml)
-  proof-atlas-lessons.md            # Running lessons journal for the Proof Atlas skill
+  proof-atlas-lessons.md            # Running lessons journal for the Proof Rosetta skill
 ```
 
 ---
 
 ## AI-Use & Provenance Disclosure
 
-This Lean 4 formalization, non-vacuity witness suite, Lamport proof distillations, and Proof Atlas metadata were developed under human direction (Scott Moeller) using AI coding and theorem-proving assistance (Google Antigravity CLI with Gemini 4 models) following the [`build-proof-atlas`](tools/proof-atlas/) `thorough` protocol:
+This Lean 4 formalization, non-vacuity witness suite, Lamport proof distillations, and Proof Rosetta metadata were developed under human direction (Scott Moeller) using AI coding and theorem-proving assistance (Google Antigravity CLI with Gemini 4 models) following the [`build-proof-atlas`](tools/proof-atlas/) `thorough` protocol:
 
 * **Trust boundary:** Every proof term is checked mechanically by Lean 4's kernel (`v4.33.1`) and replayed in a fresh kernel environment via `leanchecker --fresh` inside an offline (`unshare -rn`) GitHub Actions workflow against hash-locked `Statements/`, `Challenge.lean`, and `Solution.lean`.
-* **Human accountability:** Statement-to-manuscript alignment (`comparisons.json`) and proposed manuscript revisions (`manuscript-edits.json`) are explicitly surfaced for co-author inspection; human sign-off status is tracked transparently on the Proof Atlas dashboard.
+* **Human accountability:** Statement-to-manuscript alignment (`comparisons.json`) and proposed manuscript revisions (`manuscript-edits.json`) are explicitly surfaced for co-author inspection; human sign-off status is tracked transparently on the Proof Rosetta dashboard.
 
 ---
 
 ## License & Citation
 
-* **License:** Lean 4 formalization, Proof Atlas records, and documentation are released under the [MIT License](LICENSE). Bundled arXiv preprints in `paper/` and `references/` remain subject to their original arXiv licenses.
+* **License:** Lean 4 formalization, Proof Rosetta records, and documentation are released under the [MIT License](LICENSE). Bundled arXiv preprints in `paper/` and `references/` remain subject to their original arXiv licenses.
 * **Citation:** See [`CITATION.cff`](CITATION.cff) for machine-readable citation metadata for both this formalization repository and the original IEEE/ACM Transactions on Networking paper.

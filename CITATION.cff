@@ -1,6 +1,6 @@
 cff-version: 1.2.0
-message: "If you use this Lean 4 formalization or Proof Atlas artifact in your research, please cite both this software repository and the original paper below."
-title: "lifo-backpressure-lean: Lean 4 Formalization and Proof Atlas of LIFO-Backpressure Achieves Near-Optimal Utility-Delay Tradeoff"
+message: "If you use this Lean 4 formalization or Proof Rosetta artifact in your research, please cite both this software repository and the original paper below."
+title: "lifo-backpressure-lean: Lean 4 Formalization and Proof Rosetta of LIFO-Backpressure Achieves Near-Optimal Utility-Delay Tradeoff"
 type: software
 authors:
   - family-names: Moeller
@@ -19,7 +19,7 @@ keywords:
   - backpressure
   - LIFO queueing
   - Lyapunov drift
-  - Proof Atlas
+  - Proof Rosetta
 preferred-citation:
   type: article
   title: "LIFO-Backpressure Achieves Near-Optimal Utility-Delay Tradeoff"
